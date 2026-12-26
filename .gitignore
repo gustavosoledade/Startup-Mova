@@ -1,0 +1,8 @@
+/dist/
+/node_modules/
+/.env*
+/.cloud-attachments/
+/.freebuff/
+/supabase/.temp/
+/supabase/.branches/
+/pkg3_module.txt

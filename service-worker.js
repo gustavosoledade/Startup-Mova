@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "mova-shell-dev";
+const CACHE = "mova-shell-dev" + "-party2";
 const APP_ENTRY = "./Beta_Mova.html";
 const OFFLINE_PAGE = "./offline.html";
 const APP_SHELL = [

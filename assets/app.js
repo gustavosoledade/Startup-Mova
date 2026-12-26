@@ -1,3 +1,4 @@
+
       "use strict";
       /* [BOOT] Alguns previews/iframes lançam exceção ao acessar localStorage.
          Se for o caso, usa memória temporária: o app abre igual, só não persiste. */
@@ -102,20 +103,7 @@
         "linear-gradient(150deg,#2a2a2a,#8a8a8a)",
       ];
       const AVC = ["#4be38f", "#ffc24b", "#5ec8ff", "#ff6bb0", "#b26bff", "#ff9a3d", "#3ddad7"];
-      const CATS = [
-        "Festas",
-        "Música",
-        "Shows",
-        "Festivais",
-        "Gastronomia",
-        "Esportes",
-        "Arte e cultura",
-        "Networking",
-        "Universitário",
-        "Experiências",
-        "Vida noturna",
-        "Corporativo",
-      ];
+
       const STYLES = [
         "Funk",
         "Pagode",
@@ -263,7 +251,7 @@
             tonight: false,
             parking: false,
           },
-          homeCat: "Todas",
+
           socialTab: "feed",
           profileTab: "posts",
           ticketTab: "Próximos",
@@ -934,15 +922,8 @@
           return `<div class="api-state" role="status"><b>Sem conexão</b><span>O conteúdo local continua disponível; atualize quando voltar à internet.</span><button class="btn ghost sm" data-a="retryData">Tentar de novo</button></div>`;
         if (S.apiError)
           return `<div class="api-state" role="alert"><b>Não foi possível carregar agora</b><span>${esc(S.apiError)}</span><button class="btn ghost sm" data-a="retryData">Tentar de novo</button></div>`;
-        const st = movaSbStatus();
-        if (st === "unsafe")
-          return `<div class="api-state" role="alert"><b>Chave inválida no app</b><span>Use só a chave pública (publishable, antiga anon) do Supabase. A chave secreta nunca vai para o front-end.</span></div>`;
-        if (st === "error")
-          return `<div class="api-state" role="alert"><b>Não foi possível conectar ao servidor</b><span>O app segue em prévia local nesta sessão. O que criar não será publicado nem sincronizado.</span><button class="btn ghost sm" data-a="retryData">Tentar de novo</button></div>`;
-        if (st === "loading") return "";
+        return "";
 
-        if (st === "ready") return "";
-        return `<div class="api-state" role="alert">Configuração ausente. Abra o MOVA com todos os arquivos da pasta.</div>`;
       };
       // Mensagens públicas para erros mapeados; nunca renderizar detalhes internos do servidor.
       const API_MESSAGES = {
@@ -1280,7 +1261,7 @@
  <div class="grow"></div><img class="mascot" src="gosma.png" alt="Moscote MOVA, a gota fluida"><h1 style="text-align:center;font-size:36px">Vamos criar um evento juntos.</h1><p class="mute" style="text-align:center">É bem rápido, são só 5 minutinhos!</p><div class="grow"></div><button class="btn" data-a="startCreate">Criar evento</button>`;
 
       const authBase =
-        () => `<div class="col" style="align-items:center;text-align:center;padding-top:36px">${mascot(110)}<div class="logo" style="font-size:52px">MOVA<i>.</i></div><p class="mute">Entre para acessar seu perfil e sua Central.<br><span class="small">${movaSbStatus() === "ready" ? "Entre com o e-mail e a senha da sua conta MOVA." : "Login indisponível. Confira os arquivos e a conexão."}</span></p></div>
+        () => `<div class="col" style="align-items:center;text-align:center;padding-top:36px">${mascot(110)}<div class="logo" style="font-size:52px">MOVA<i>.</i></div><p class="mute">Entre para encontrar suas festas.</p></div>
 <div class="col"><label class="fl">E-mail<input type="email" id="loginId" placeholder="voce@email.com" autocomplete="email"></label>
 <label class="fl">Senha<input type="password" id="loginPw" placeholder="Sua senha" autocomplete="current-password"></label>
 <button class="btn hot" data-a="login">Entrar</button>
@@ -1485,7 +1466,7 @@
         return `${topBar("Perfil")}
  <div class="card col" style="align-items:center;text-align:center">${av(u.name, "lg")}
  <div><h1 class="h2">${esc(u.name)}</h1><p class="mute">@${esc(u.user)} · ${esc(u.city)}</p><p style="margin-top:6px">${esc(u.bio)}</p>
- <p class="small" style="margin-top:8px"><b>${u.followers}</b> seguidores · <b>${u.following}</b> seguindo · plano <span class="tag">${esc(u.plan)}</span> <span class="tag ${u.accountType === "empresa" ? "" : "grey"}">${u.accountType === "empresa" ? "Empresa" : "Usuário"}</span></p></div>
+ <p class="small" style="margin-top:8px"><b>${u.followers}</b> ${u.followers===1?"seguidor":"seguidores"} · <b>${u.following}</b> seguindo · plano <span class="tag">${esc(u.plan)}</span> <span class="tag ${u.accountType === "empresa" ? "" : "grey"}">${u.accountType === "empresa" ? "Empresa" : "Usuário"}</span></p></div>
  <div class="grid2" style="width:100%"><button class="btn ghost" data-a="editProfile">Editar perfil</button><button class="btn ghost" data-a="shareProfile">Compartilhar</button></div>
  <button class="btn ghost" data-a="openPeopleSearch" style="width:100%">${I("users")}Buscar pessoas</button></div>
  <div class="grid2">
@@ -2365,10 +2346,10 @@ ${S.orgs
         },
         terms: () => go("terms"),
         privacy: () => go("privacy"),
-        homeCat: (c) => {
-          S.homeCat = c;
-          render();
-        },
+
+
+
+
         pickCity: () =>
           sheet(
             "Sua cidade",
@@ -2456,10 +2437,10 @@ ${S.orgs
           S.explore.view = v;
           render();
         },
-        exCat: (c) => {
-          S.explore.cat = c;
-          render();
-        },
+
+
+
+
         clearExplore: () => {
           S.explore = {
             q: "",
@@ -3314,7 +3295,7 @@ ${S.orgs
         [
           "Tá rolando: ache a próxima festa",
           () => {
-            S.logged = true;
+
             S.route = "home";
             render();
           },
@@ -3374,6 +3355,7 @@ ${S.orgs
         ],
       ];
       function tour(i) {
+        if (!S.logged || !sbOn()) return go("visitor");
         clearTimeout(T && T.t);
         if (i >= SCENES.length) {
           stopTour();
@@ -4534,16 +4516,17 @@ ${S.orgs
       function sectionError(msg){
         return `<div class="api-state" role="alert"><b>${esc(msg)}</b><button class="btn ghost sm" data-a="retryData">Tentar de novo</button></div>`;
       }
+      const isParty = e => ["festa", "festas"].includes(norm(e.cat || "Festas").trim());
       V.home = () => {
         if (sectionPending("home")) return `${topBar()}${skeletonHTML("Carregando festas")}`;
-        const pub = publicEvents();
-        const byCat = S.homeCat === "Todas" ? pub : pub.filter((e) => e.cat === S.homeCat);
-        const pop = [...byCat].sort((a, b) => b.n - a.n);
-        const rec = byCat.filter((e) => e.styles.some((s) => S.user.styles.includes(s)));
-        const near = [...byCat].sort((a, b) => distKm(a) - distKm(b));
-        const ending = byCat.filter((e) => e.lots.some((l) => l.stock - l.sold < l.stock * 0.15));
-        const free = byCat.filter((e) => minPrice(e) === 0);
-        const followed = byCat.filter((e) => api.follows.isOrg(e.org));
+        const parties = publicEvents().filter(isParty);
+
+        const pop = [...parties].sort((a, b) => b.n - a.n);
+        const rec = parties.filter((e) => e.styles.some((s) => S.user.styles.includes(s)));
+        const near = [...parties].sort((a, b) => distKm(a) - distKm(b));
+        const ending = parties.filter((e) => e.lots.some((l) => l.stock - l.sold < l.stock * 0.15));
+        const free = parties.filter((e) => minPrice(e) === 0);
+        const followed = parties.filter((e) => api.follows.isOrg(e.org));
         const stories = api.stories.list();
         const storyGroups = [];
         const seenStoryUsers = new Set();
@@ -4561,8 +4544,8 @@ ${S.orgs
  <button class="story-b" data-a="newStory"><span class="ring-s mine"><img src="${scene(21, 160, 160)}" alt=""><i>+</i></span>Seu story</button></div>
 
 
- ${chipsRow(["Todas", ...CATS], S.homeCat, "homeCat")}
- ${S.eventsUnavailable ? sectionError("A agenda não carregou.") : byCat.length ? agendaHTML(byCat) : emptyBox("party", "A agenda de " + esc(S.user.city) + " está sendo montada. Veja as próximas da semana ou seja quem começa.", `<button class="btn hot sm" data-a="nav:create">Criar evento</button>`)}
+
+ ${S.eventsUnavailable ? sectionError("A agenda não carregou.") : parties.length ? agendaHTML(parties) : emptyBox("party", "A agenda de " + esc(S.user.city) + " está sendo montada. Veja as próximas da semana ou seja quem começa.", `<button class="btn hot sm" data-a="nav:create">Criar evento</button>`)}
  ${pop.length ? `<div class="col"><h2 class="h2">Em destaque</h2>${eventCard(pop[0])}</div>` : ""}
  ${rec.length ? `<div class="col"><h2 class="h2">Pra você</h2><p class="small mute">Porque você curte ${esc(S.user.styles.join(" e ").toLowerCase())}.</p>${rec.slice(0, 3).map(eventRow).join("")}</div>` : ""}
  ${
@@ -4612,7 +4595,7 @@ ${S.orgs
           );
         }
         if (x.city !== "Todas") list = list.filter((e) => e.city === x.city);
-        if (x.cat !== "Todas") list = list.filter((e) => e.cat === x.cat);
+        list = list.filter(isParty);
         if (x.tonight || x.when === "Hoje") list = list.filter((e) => daysLeft(e.date) === 0);
         if (x.when === "Esta semana") list = list.filter((e) => daysLeft(e.date) <= 7);
         if (x.when === "Este mês") list = list.filter((e) => daysLeft(e.date) <= 31);
@@ -4652,7 +4635,7 @@ ${S.orgs
    .map(([v, l]) => `<button aria-pressed="${x.view === v}" data-a="exView:${v}">${l}</button>`)
    .join("")}</div>
  <button class="btn ghost" data-a="exploreFilters">${I("gear")}Filtros · ${esc(x.city)} · ${esc(x.when)} · ${esc(x.price || "Qualquer preço")} · ${x.dist === 999 ? "10 km ou mais" : (x.dist ? "até " + x.dist + " km" : "qualquer distância")}${x.parking ? " · estacionamento" : ""}</button>
- ${chipsRow(["Todas", ...CATS], x.cat, "exCat")}
+
  <p class="small mute">${list.length} festa(s) futura(s) · ordenado por ${esc(x.sort.toLowerCase())} · ${distReferenceText()}</p>${body}`;
       };
       const _filters = A.exploreFilters;
@@ -6356,12 +6339,16 @@ ${S.orgs
           const orgs = (orgsRes.data || []).map((o) => mapOrg(o, mem));
           __managedOrgIds = new Set(mem.filter((m) => ["proprietario", "administrador", "marketing", "operacional"].includes(m.papel)).map((m) => m.organizacao_id));
 
-          const folRes = await safeQ(c.from("follows").select("seguidor_id, seguido_id, organizacao_id, organizacoes(nome)"), []);
+          const [folRes,incoming,outgoing]=await Promise.all([
+            safeQ(c.from("follows").select("seguidor_id, seguido_id, organizacao_id, organizacoes(nome)"),[]),
+            safeQ(c.from("follows").select("seguidor_id",{head:true,count:"exact"}).eq("seguido_id",uid),null),
+            safeQ(c.from("follows").select("seguidor_id",{head:true,count:"exact"}).eq("seguidor_id",uid),null)
+          ]);
           const follows = folRes.data || [];
           const folCount = {};
           follows.forEach((f) => { if (f.seguido_id) folCount[f.seguido_id] = (folCount[f.seguido_id] || 0) + 1; });
-          const myFollowers = follows.filter((f) => f.seguido_id === uid).length;
-          const myFollowing = follows.filter((f) => f.seguidor_id === uid && (f.seguido_id || f.organizacao_id)).length;
+          const myFollowers=incoming.count ?? (S.user.id===uid ? S.user.followers : null) ?? "—";
+          const myFollowing=outgoing.count ?? (S.user.id===uid ? S.user.following : null) ?? "—";
 
           const prefs = Object.assign({}, emptyState().prefs, priv.preferencias || {}, {
             publicProfile: prof.perfil_publico !== false,
@@ -6588,14 +6575,8 @@ ${S.orgs
       }
 
       api.auth.signIn = async (email, password) => {
-        if (!sbOn()) {
-          if (!email || !password) return { ok: false, code: "INVALID_CREDENTIALS" };
-          if (!S.user.name) { S.user.id = uid(); S.user.name = email.split("@")[0]; S.user.user = norm(S.user.name).replace(/[^a-z0-9]+/g, "."); }
-          S.user.email = email;
-          S.sessions = [{ dev: "Este aparelho · sessão de prévia", when: "agora", cur: true }];
-          S.sessionExpired = false;
-          return { ok: true, user: S.user };
-        }
+        if(!sbOn())return {ok:false,code:"NETWORK",message:"Login indisponível. Tente novamente."};
+
         const c = sbNow();
         const r = await c.auth.signInWithPassword({ email: String(email).trim(), password });
         if (r.error) return sbFail(r.error);
@@ -6612,7 +6593,7 @@ ${S.orgs
         return { ok: true, user: S.user };
       };
       api.auth.signUp = async (profile, password, meta) => {
-        if (!sbOn()) return _orig.signUp(profile);
+        if(!sbOn())return {ok:false,code:"NETWORK",message:"Cadastro indisponível. Tente novamente."};
         const c = sbNow();
         const r = await c.auth.signUp({
           email: String(profile.email).trim(), password,
@@ -6824,19 +6805,11 @@ ${S.orgs
         if (!validEmail(email)) { releaseBtn(el); return toast("Informe um e-mail válido"); }
         if (pw.length < 6) { releaseBtn(el); return toast("Informe sua senha (mínimo 6 caracteres)"); }
         if (!once("login", 1500)) return;
-        if (!sbOn()) {
-          if (movaSupabaseConfig().configured || !window.MOVA_SUPABASE) {
-            releaseBtn(el);
-            return toast("Não foi possível iniciar o login. Abra a pasta completa do MOVA e recarregue.");
-          }
-          const res = _orig.signIn(email, pw);
-          if (!res || !res.ok) { releaseBtn(el); return toast(apiErrorText(res && res.code)); }
-          S.logged = true;
-          loading("Entrando", 600);
-          afterLogin();
-          toast("Sessão de prévia iniciada neste aparelho. A autenticação real entra com o servidor.");
-          return;
+        if(!sbOn()){
+          releaseBtn(el);
+          return toast("Não foi possível conectar. Recarregue e tente novamente.");
         }
+
         loading("Entrando", 900);
         if(A.login.pending)return;
         A.login.pending=true;
@@ -6886,24 +6859,8 @@ ${S.orgs
         const username = val("suUser").replace("@", "").trim().toLowerCase();
         const city = document.getElementById("suCity").value;
         const marketing = document.getElementById("suMarketing").checked;
-        if (!sbOn()) {
-          _orig.resetCollections();
-          if (org) api.orgs.create(org);
-          S.draft = null; S.checkout = null; S.hist = []; S.params = {};
-          api.auth.signUp({ id: uid(), accountType: t, name: fullName, user: username || norm(fullName).replace(/[^a-z0-9]+/g, "."), email: em, phone: ph, birth, city, bairro: "", bio: "", plan: "Starter", followers: 0, following: 0, styles: [], onboarded: false, role: null });
-          S.prefs.consentTerms = true;
-          S.prefs.marketing = marketing;
-          S.user.onboarded = false;
-          S.logged = true;
-          S.signupDraft = {};
-          track("signup_completed");
-          notify("Sistema", t === "empresa" ? "Perfil empresarial criado nesta prévia local; não foi registrado no servidor." : "Perfil local criado nesta prévia; não foi registrado no servidor.");
-          save();
-          loading("Criando sua conta", 1000);
-          afterLogin();
-          cheer(t === "empresa" ? "Perfil empresarial pronto nesta prévia." : "Perfil pronto para explorar.");
-          return;
-        }
+        if(!sbOn())return fail("Não foi possível conectar. Recarregue e tente novamente.");
+
         loading("Criando sua conta", 1000);
         const res = await api.auth.signUp(
           { email: em, name: fullName },
@@ -7338,7 +7295,12 @@ ${S.orgs
         const label=button?.textContent;
         if(button){button.disabled=true;button.textContent="Salvando…"}
         try{
-        if(!sbOn())return toast("Conecte-se ao MOVA para publicar.");
+        if(!sbOn())return toast("Conexão indisponível. Seu rascunho continua aberto.");
+        const sessionCheck=await sbNow().auth.getSession();
+        if(sessionCheck.error)return toast("Não foi possível verificar a sessão. Tente novamente.");
+        if(!sessionCheck.data.session || sessionCheck.data.session.user.id!==S.user.id){
+          S.logged=false;S.route="auth";render();return toast("Entre novamente para publicar.");
+        }
         readDraft();
         const d = S.draft;
         if (!d) return;
@@ -7406,13 +7368,6 @@ ${S.orgs
           if(button){button.disabled=false;button.textContent=label}
         }
       };
-
-
-
-
-
-
-
 
       api.events.save = (event) => _orig.eventSave(event);
       api.events.remove = async (id) => {
@@ -7645,6 +7600,7 @@ ${S.orgs
         if (r.error) return sbFail(r.error);
         if (on) S.followingOrgs.push(name);
         else S.followingOrgs = S.followingOrgs.filter((x) => x !== name);
+        if(Number.isFinite(S.user.following))S.user.following=Math.max(0,S.user.following+(on?1:-1));
         return { ok: true, on };
       };
       api.follows.togglePerson = (username) => {
@@ -7663,6 +7619,7 @@ ${S.orgs
         if (r.error) return sbFail(r.error);
         if (on) S.followingPeople.push(p.user);
         else S.followingPeople = S.followingPeople.filter((x) => norm(x) !== norm(username));
+        if(Number.isFinite(S.user.following))S.user.following=Math.max(0,S.user.following+(on?1:-1));
         return { ok: true, on };
       };
       A.toggleSave = async (id) => {
@@ -8037,14 +7994,6 @@ ${S.orgs
           render("");cheer("Gasto registrado.");
         }catch{toast("Confira a conexão e tente novamente.")}finally{button.disabled=false}
       };
-
-
-
-
-
-
-
-
 
       A.delExpense = async (arg) => {
         closeSheet();
@@ -9407,4 +9356,3 @@ V.social = () => {
           console.warn("[PWA] Não foi possível registrar o service worker.", error);
         });
       }
-    

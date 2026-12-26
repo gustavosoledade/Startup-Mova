@@ -40,7 +40,9 @@ for (const file of publicFiles) {
 }
 await cp(join(output, "Beta_Mova.html"), join(output, "index.html"));
 await cp(join(project, "functions"), join(release, "functions"), { recursive: true });
-const config = "window.MOVA_SUPABASE = " + JSON.stringify({ url, anonKey: key }) +
+const config = environment === "local" && !url && !key
+  ? await readFile(join(project, "mova-config.js"), "utf8") + (process.env.MOVA_GOOGLE_MAPS_KEY ? "\nwindow.MOVA_GOOGLE_MAPS_KEY = " + JSON.stringify(process.env.MOVA_GOOGLE_MAPS_KEY) + ";\n" : "")
+  : "window.MOVA_SUPABASE = " + JSON.stringify({ url, anonKey: key }) +
   ";\nwindow.MOVA_GOOGLE_MAPS_KEY = " + JSON.stringify(process.env.MOVA_GOOGLE_MAPS_KEY ?? "") + ";\n";
 await writeFile(join(output, "mova-config.js"), config);
 const worker = await readFile(join(project, "service-worker.js"), "utf8");

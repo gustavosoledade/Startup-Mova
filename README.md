@@ -13,7 +13,7 @@ $release = node scripts/build.mjs local
 python -m http.server 8765 --bind 127.0.0.1 --directory (Join-Path $release public)
 ```
 
-Abra `http://127.0.0.1:8765/`. A configuração local sem credenciais abre o modo de demonstração. Os testes usam um PostgreSQL embutido com simulações para Auth, Storage e PostGIS. O teste de PWA valida o build, a instalação do cache, a limpeza de versões anteriores e a navegação offline.
+Abra `http://127.0.0.1:8765/`. A abertura direta e o build local padrão usam a chave pública de mova-config.js e conectam ao PartyMova. Ações autenticadas afetam dados reais. Para desenvolvimento isolado, informe as variáveis de um projeto de testes. Os testes usam um PostgreSQL embutido com simulações para Auth, Storage e PostGIS. O teste de PWA valida o build, a instalação do cache, a limpeza de versões anteriores e a navegação offline.
 
 ## Banco
 

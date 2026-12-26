@@ -2212,3 +2212,9 @@
 .addressSheet #pinFrame i{transform:translate(-50%,-85%) rotate(-45deg)}
 @media(max-height:660px){.addressSheet #baseEditor{gap:10px}#layer .addressSheet{gap:12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#layer .addressSheet,.addressSheet button{animation:none;transition:none}}
+
+      .homeGenres { padding:2px 0; gap:8px; scrollbar-width:none }
+      .homeGenres .chip { flex:none; min-height:44px; padding:0 17px; border-radius:24px; font-size:14px; font-weight:550; transition:background-color .2s,color .2s,scale .18s }
+      .homeGenres .chip[aria-pressed="true"] { background:var(--hot); color:#081a10; border-color:transparent }
+      .homeGenres .chip:focus-visible { outline:2px solid white; outline-offset:-3px }
+      @media(prefers-reduced-motion:reduce){.homeGenres .chip{transition:none}}

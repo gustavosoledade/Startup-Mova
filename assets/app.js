@@ -4517,9 +4517,30 @@ ${S.orgs
         return `<div class="api-state" role="alert"><b>${esc(msg)}</b><button class="btn ghost sm" data-a="retryData">Tentar de novo</button></div>`;
       }
       const isParty = e => ["festa", "festas"].includes(norm(e.cat || "Festas").trim());
+      const matchesGenre = (event, genre) => !genre ||
+        (event.styles || []).some(style => norm(style).trim() === norm(genre));
+      const genreRow = () => `<div class="chips homeGenres" role="group" aria-label="Filtrar festas por gênero musical">
+        ${["", ...STYLES].map(genre => `<button class="chip" data-a="homeGenre:${genre}" aria-pressed="${(S.homeGenre || "") === genre}">${genre || "Todos"}</button>`).join("")}
+      </div>`;
+      A.homeGenre = (genre, button) => {
+        const row = $(".homeGenres");
+        const scroll = row?.scrollLeft || 0, top = $(".screen")?.scrollTop || 0;
+        const keyboard = button?.matches(":focus-visible");
+        S.homeGenre = STYLES.includes(genre) && S.homeGenre !== genre ? genre : "";
+        render("");
+        const next = $(".homeGenres");
+        if (!next) return;
+        next.scrollLeft = S.homeGenre ? scroll : 0;
+        $(".screen").scrollTop = top;
+        const selected = next.querySelector('[aria-pressed="true"]');
+        if (keyboard) selected.focus({preventScroll:true});
+        const box = selected.getBoundingClientRect(), bounds = next.getBoundingClientRect();
+        if (box.right > bounds.right) next.scrollLeft += box.right - bounds.right;
+        if (box.left < bounds.left) next.scrollLeft -= bounds.left - box.left;
+      };
       V.home = () => {
         if (sectionPending("home")) return `${topBar()}${skeletonHTML("Carregando festas")}`;
-        const parties = publicEvents().filter(isParty);
+        const parties = publicEvents().filter(e => isParty(e) && matchesGenre(e, S.homeGenre));
 
         const pop = [...parties].sort((a, b) => b.n - a.n);
         const rec = parties.filter((e) => e.styles.some((s) => S.user.styles.includes(s)));
@@ -4545,7 +4566,9 @@ ${S.orgs
 
 
 
- ${S.eventsUnavailable ? sectionError("A agenda não carregou.") : parties.length ? agendaHTML(parties) : emptyBox("party", "A agenda de " + esc(S.user.city) + " está sendo montada. Veja as próximas da semana ou seja quem começa.", `<button class="btn hot sm" data-a="nav:create">Criar evento</button>`)}
+ ${genreRow()}
+ ${S.eventsUnavailable ? sectionError("A agenda não carregou.") : parties.length ? agendaHTML(parties) :
+   S.homeGenre ? emptyBox("party", "Nenhuma festa de " + esc(S.homeGenre) + " na agenda.", '<button class="chip" data-a="homeGenre:">Ver todas as festas</button>') : emptyBox("party", "A agenda de " + esc(S.user.city) + " está sendo montada. Veja as próximas da semana ou seja quem começa.", `<button class="btn hot sm" data-a="nav:create">Criar evento</button>`)}
  ${pop.length ? `<div class="col"><h2 class="h2">Em destaque</h2>${eventCard(pop[0])}</div>` : ""}
  ${rec.length ? `<div class="col"><h2 class="h2">Pra você</h2><p class="small mute">Porque você curte ${esc(S.user.styles.join(" e ").toLowerCase())}.</p>${rec.slice(0, 3).map(eventRow).join("")}</div>` : ""}
  ${

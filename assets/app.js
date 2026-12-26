@@ -8752,13 +8752,18 @@ ${S.orgs
 
 
       function cropMarkup(avatar=false){
+        const pickerId=avatar?'avatarCropFile':'storyFile';
         return `<div class="cropBox ${avatar?'avatarFrame':'storyFrame'}">
-          <img alt="" draggable="false"><span class="small mute">Escolha uma foto</span></div>
+          <img alt="" draggable="false" hidden>
+          <input class="cropFileInput" type="file" id="${pickerId}" accept="${avatar?'image/*':'image/*,video/*'}" onchange="A.cropFileSelected(this,${avatar})" hidden>
+          <button class="cropChoose" type="button" onclick="document.getElementById('${pickerId}').click()"><span class="cropChooseIcon" aria-hidden="true">＋</span><span>Escolher foto</span><small>Toque para abrir seus arquivos</small></button>
+          </div>
           <div class="cropTools" hidden><input type="range" min="1" max="5" step=".01" value="1" aria-label="Zoom"><button class="chip" type="button">Redefinir</button></div>
           <p class="small mute" style="text-align:center">Arraste para mover. Use a pinça ou a roda do mouse para ampliar.</p>`;
       }
       function setupCrop(file,avatar=false){
-        const box=$(".cropBox"), img=box.querySelector("img"), hint=box.querySelector("span");
+        const box=$(".cropBox"), img=box.querySelector("img"), choose=box.querySelector(".cropChoose");
+        const chooseText=choose.querySelector("span:not(.cropChooseIcon)"),chooseHelp=choose.querySelector("small");
         const tools=box.nextElementSibling, slider=tools.querySelector("input");
         const d=box.draft={file,avatar,url:URL.createObjectURL(file),zoom:1,x:50,y:50};
         if(!avatar)window.__storyDraft=d;
@@ -8770,12 +8775,11 @@ ${S.orgs
         });
         const resize=new ResizeObserver(()=>{if(d.ready && box.isConnected && box.draft===d)paint()});
         observer.observe($("#layer"),{childList:true,subtree:true});
-        tools.hidden=true;
-        img.hidden=true; hint.style.display="grid";
+        tools.hidden=true;img.hidden=true;choose.hidden=false;
         box.style.touchAction="auto";box.nextElementSibling.nextElementSibling.hidden=file.type.startsWith("video/");
         box.onpointerdown=box.onwheel=null;
-        if(file.type.startsWith("video/")){hint.textContent="Vídeo selecionado";return;}
-        hint.textContent="Carregando…";
+        if(file.type.startsWith("video/")){chooseText.textContent="Vídeo selecionado";chooseHelp.textContent="Toque para trocar o arquivo";return;}
+        chooseText.textContent="Carregando foto…";chooseHelp.textContent="Só mais um instante";
         const clamp=(v,max)=>Math.max(0,Math.min(max,v));
         function geometry(){
           const W=box.clientWidth,H=box.clientHeight;
@@ -8797,10 +8801,10 @@ ${S.orgs
           d.x=pos(d.x,old.X,g.X,x,dx);d.y=pos(d.y,old.Y,g.Y,y,dy);
           paint();
         }
-        img.onerror=()=>{hint.textContent="Escolha outra imagem";};
+        img.onerror=()=>{img.hidden=true;choose.hidden=false;chooseText.textContent="Não foi possível abrir";chooseHelp.textContent="Toque para escolher outra foto";};
         img.onload=()=>{
           if(box.draft!==d)return;
-          d.ready=true;img.hidden=false;hint.style.display="none";tools.hidden=false;
+          d.ready=true;img.hidden=false;choose.hidden=true;tools.hidden=false;
           box.style.touchAction="none";resize.observe(box);paint();
           slider.oninput=()=>move(+slider.value);
           tools.querySelector("button").onclick=()=>{d.zoom=1;d.x=d.y=50;paint()};
@@ -8827,7 +8831,8 @@ ${S.orgs
         };
         img.src=d.url;
       }
-      A.storyFileSelected=()=>{const file=$("#storyFile").files[0];if(file)setupCrop(file)};
+      A.cropFileSelected=(input,avatar=false)=>{const file=input.files?.[0];if(file)setupCrop(file,avatar);input.value=""};
+      A.storyFileSelected=()=>{const input=$("#storyFile");if(input?.files[0])setupCrop(input.files[0])};
 
       A.cropStoryImage = (d) => new Promise((resolve, reject) => {
         const img = new Image();
@@ -9007,7 +9012,6 @@ V.privacy = () => `${backBar("Política de Privacidade")}<div class="card col">
         sheet(
           "Novo story",
           `<div class="col">
-            <input type="file" id="storyFile" accept="image/*,video/*" onchange="A.storyFileSelected()" style="width:100%">
             ${cropMarkup()}
 
             <label class="fl">Legenda<input type="text" id="storyCaption" placeholder="Legenda (opcional)"></label>

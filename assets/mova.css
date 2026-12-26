@@ -2148,7 +2148,12 @@
       .cropBox img {position:absolute;left:0;top:0;max-width:none;pointer-events:none;transform-origin:0 0}
       .cropBox.storyFrame {width:min(100%,31vh);aspect-ratio:9/16;border-radius:18px}
       .cropBox.avatarFrame {width:min(100%,42vh);aspect-ratio:1;border-radius:50%}
-      .cropBox span {position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+      .cropFileInput {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+      .cropChoose {position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;width:100%;min-height:44px;padding:20px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+      .cropChoose[hidden] {display:none}
+      .cropChooseIcon {display:grid;place-items:center;width:44px;height:44px;border:1px solid #55e6a044;border-radius:50%;background:#55e6a012;color:var(--hot);font-size:25px;line-height:1}
+      .cropChoose small {color:var(--mute);font-size:12px}
+      .cropChoose:focus-visible {outline:2px solid var(--hot);outline-offset:-5px;border-radius:inherit}
       .cropTools {display:flex;align-items:center;gap:14px}
       .cropTools input {flex:1;min-width:0;accent-color:var(--hot)}
       @media(prefers-reduced-motion:reduce){#ptr img,.goo{filter:none}}

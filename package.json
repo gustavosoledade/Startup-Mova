@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --experimental-vm-modules tests/database.mjs && node --test tests/pwa.test.mjs"
+    "test": "node --experimental-vm-modules tests/database.mjs && node --test tests/pwa.test.mjs tests/fluxos.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.15"
   }
 }
+

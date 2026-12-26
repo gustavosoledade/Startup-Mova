@@ -37,3 +37,7 @@ Auth, Storage e PostGIS são simulados. A homologação hospedada está pendente
 ## 5.8 · Produção pendente
 
 Nenhum SQL de alteração foi executado no PartyMova. Publicar apenas após homologação e autorização. Aplicar as quatro [migrações](supabase/migrations) em ordem. Coordenar a mudança das mídias privadas com o frontend, a função de compartilhamento e a Edge Function delete-account. A versão antiga usa links públicos. Conferir o histórico e as permissões após a publicação.
+
+### Verificação adicional de integração local
+
+O teste tests/fluxos.test.mjs executou o código da função de exclusão com dependências simuladas. A primeira tentativa recebeu erro temporário de Storage e preservou a conta. A segunda concluiu a remoção antes da finalização. A função de compartilhamento recebeu uma resposta simulada do Storage e gerou o link de capa com validade solicitada de 120 segundos e resposta sem cache. Os dois casos passaram, assim como o build de PWA. Continuam pendentes os serviços hospedados.
